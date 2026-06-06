@@ -28,6 +28,8 @@
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-primary);
+  overflow-x: hidden;
+  width: 100%;
 }
 
 body {
@@ -36,6 +38,7 @@ body {
   color: var(--text-primary);
   line-height: 1.6;
   overflow-x: hidden;
+  width: 100%;
   position: relative;
 }
 
@@ -93,6 +96,7 @@ h1, h2, h3, h4 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  max-width: 100%;
 }
 
 .scroll-indicator {
@@ -132,6 +136,7 @@ h1, h2, h3, h4 {
   max-width: 1400px;
   margin: 0 auto;
   width: 100%;
+  min-width: 0;
 }
 
 
@@ -196,15 +201,19 @@ h1, h2, h3, h4 {
   display: flex;
   transition: transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   list-style: none;
+  width: 100%;
 }
 
 .carousel-slide {
   min-width: 100%;
+  max-width: 100%;
+  flex: 0 0 100%;
 }
 
 .work-card {
   position: relative;
   width: 100%;
+  max-width: 100%;
   aspect-ratio: 16/8;
   overflow: hidden;
   transition: box-shadow 0.6s ease;
@@ -217,6 +226,7 @@ h1, h2, h3, h4 {
 .work-video {
   width: 100%;
   height: 100%;
+  max-width: 100%;
   object-fit: cover;
   transition: transform 1.5s ease;
 }
@@ -244,6 +254,7 @@ h1, h2, h3, h4 {
   flex-direction: column;
   justify-content: center;
   z-index: 2;
+  min-width: 0;
 }
 
 .work-category {
@@ -253,6 +264,7 @@ h1, h2, h3, h4 {
   letter-spacing: 4px;
   font-weight: 800;
   margin-bottom: 20px;
+  overflow-wrap: anywhere;
 }
 
 .work-title {
@@ -261,6 +273,7 @@ h1, h2, h3, h4 {
   line-height: 0.9;
   margin-bottom: 25px;
   letter-spacing: -0.04em;
+  overflow-wrap: anywhere;
 }
 
 .work-desc {
@@ -269,6 +282,7 @@ h1, h2, h3, h4 {
   max-width: 400px;
   margin-bottom: 30px;
   font-weight: 400;
+  overflow-wrap: anywhere;
 }
 
 .work-metadata {
@@ -278,6 +292,7 @@ h1, h2, h3, h4 {
   text-transform: uppercase;
   letter-spacing: 2px;
   opacity: 0.7;
+  overflow-wrap: anywhere;
 }
 
 
@@ -309,54 +324,292 @@ footer {
   letter-spacing: 3px;
   text-transform: uppercase;
   opacity: 0.5;
+  overflow-wrap: anywhere;
 }
 
 /* --- Responsive --- */
-@media (max-width: 1024px) {
+@media (max-width: 1200px) {
+  .carousel-section {
+    padding: 36px 4.5% 104px;
+  }
+
+  .carousel-track-container {
+    border-radius: 22px;
+  }
+
   .work-content.editorial {
-    width: 80%;
-    padding: 60px;
+    width: 62%;
+    padding: clamp(48px, 5vw, 68px);
   }
-  
+
   .work-title {
-    font-size: 4rem;
+    font-size: clamp(3rem, 6vw, 4.75rem);
+    margin-bottom: 22px;
   }
-  
+
   .carousel-btn {
-    width: 60px;
-    height: 60px;
+    width: 64px;
+    height: 64px;
   }
-  
-  .carousel-btn.prev { left: 20px; }
-  .carousel-btn.next { right: 20px; }
+
+  .carousel-btn.prev { left: 28px; }
+  .carousel-btn.next { right: 28px; }
 }
 
-@media (max-width: 768px) {
-  .section-padding {
-    padding: 80px 5%;
+@media (max-width: 992px) {
+  .hero {
+    height: 92svh;
+    min-height: 560px;
+  }
+
+  .carousel-section {
+    min-height: auto;
+    padding: 32px 4% 88px;
   }
 
   .work-card {
-    aspect-ratio: 9/12;
+    aspect-ratio: 16/9;
+  }
+
+  .work-content.editorial {
+    width: 72%;
+    padding: clamp(36px, 5vw, 56px);
+  }
+
+  .work-category {
+    font-size: 0.78rem;
+    letter-spacing: 3px;
+    margin-bottom: 16px;
+  }
+
+  .work-title {
+    font-size: clamp(2.65rem, 7vw, 4rem);
+    line-height: 0.95;
+  }
+
+  .work-metadata {
+    margin-bottom: 28px;
+  }
+
+  .carousel-btn {
+    width: 56px;
+    height: 56px;
+  }
+
+  .carousel-btn.prev { left: 18px; }
+  .carousel-btn.next { right: 18px; }
+
+  .progress-wrap {
+    width: calc(100% - 112px);
+    bottom: -46px;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero {
+    height: 86svh;
+    min-height: 480px;
+  }
+
+  .hero-bg video {
+    object-fit: contain;
+    object-position: center center;
+  }
+
+  .hero::after {
+    height: 22vh;
+  }
+
+  .scroll-indicator {
+    bottom: 26px;
+    font-size: 1.25rem;
+  }
+
+  .carousel-section {
+    padding: 28px 16px 56px;
+    align-items: flex-start;
+  }
+
+  .carousel-container {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .carousel-track-container {
+    border-radius: 18px;
+    box-shadow: 0 28px 70px rgba(0,0,0,0.55);
+  }
+
+  .work-card {
+    aspect-ratio: auto;
+    height: min(74svh, 620px);
+    min-height: 430px;
   }
 
   .work-content.editorial {
     width: 100%;
-    padding: 40px;
+    max-width: 100%;
+    padding: 34px 24px 92px;
     justify-content: flex-end;
     background: linear-gradient(to top, rgba(0,0,0,0.9) 0%, rgba(0,0,0,0.5) 50%, transparent 100%);
   }
 
-  .carousel-btn {
-    width: 50px;
-    height: 50px;
+  .work-content.editorial br {
+    display: none;
   }
-  
-  .carousel-btn.prev { left: 10px; }
-  .carousel-btn.next { right: 10px; }
+
+  .work-category {
+    max-width: 82%;
+    font-size: clamp(0.68rem, 2.2vw, 0.76rem);
+    letter-spacing: 2px;
+    line-height: 1.35;
+    margin-bottom: 12px;
+  }
+
+  .work-title {
+    font-size: clamp(2.45rem, 12vw, 4rem);
+    line-height: 0.95;
+    margin-bottom: 16px;
+    max-width: 100%;
+  }
+
+  .work-metadata {
+    max-width: 82%;
+    margin-bottom: 0;
+    font-size: clamp(0.68rem, 2.1vw, 0.76rem);
+    line-height: 1.45;
+    letter-spacing: 1.4px;
+  }
+
+  .carousel-nav {
+    top: auto;
+    bottom: 24px;
+    height: 52px;
+    transform: none;
+  }
+
+  .carousel-btn {
+    width: 52px;
+    height: 52px;
+  }
+
+  .carousel-btn.prev { left: 24px; }
+  .carousel-btn.next { right: 24px; }
 
   .progress-wrap {
+    position: relative;
     width: 100%;
-    bottom: -60px;
+    bottom: auto;
+    left: auto;
+    margin-top: 18px;
+  }
+
+  footer {
+    padding: 42px 18px;
+    font-size: 0.68rem;
+    line-height: 1.7;
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero {
+    height: 78svh;
+    min-height: 420px;
+  }
+
+  .carousel-section {
+    padding: 24px 12px 46px;
+  }
+
+  .carousel-track-container {
+    border-radius: 14px;
+  }
+
+  .work-card {
+    height: min(72svh, 560px);
+    min-height: 400px;
+  }
+
+  .work-content.editorial {
+    padding: 28px 18px 86px;
+  }
+
+  .work-category,
+  .work-metadata {
+    max-width: 78%;
+    letter-spacing: 1.1px;
+  }
+
+  .work-title {
+    font-size: clamp(2.15rem, 13vw, 3.4rem);
+    margin-bottom: 12px;
+  }
+
+  .carousel-nav {
+    bottom: 20px;
+    height: 48px;
+  }
+
+  .carousel-btn {
+    width: 48px;
+    height: 48px;
+  }
+
+  .carousel-btn.prev { left: 18px; }
+  .carousel-btn.next { right: 18px; }
+
+  .progress-wrap {
+    margin-top: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    height: 72svh;
+    min-height: 380px;
+  }
+
+  .carousel-section {
+    padding-inline: 10px;
+  }
+
+  .work-card {
+    height: min(70svh, 520px);
+    min-height: 370px;
+  }
+
+  .work-content.editorial {
+    padding: 24px 16px 80px;
+  }
+
+  .work-category {
+    font-size: 0.64rem;
+    letter-spacing: 0.9px;
+    max-width: 76%;
+  }
+
+  .work-title {
+    font-size: clamp(1.9rem, 12vw, 2.95rem);
+  }
+
+  .work-metadata {
+    font-size: 0.64rem;
+    letter-spacing: 0.9px;
+    max-width: 76%;
+  }
+
+  .carousel-btn {
+    width: 44px;
+    height: 44px;
+  }
+
+  .carousel-btn.prev { left: 16px; }
+  .carousel-btn.next { right: 16px; }
+
+  footer {
+    padding: 34px 16px;
+    font-size: 0.62rem;
+    letter-spacing: 1.4px;
   }
 }
